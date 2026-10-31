@@ -119,11 +119,10 @@ const SoundTest = () => {
       return fallbackIdx;
     };
     
-    const status6Idx = findIdx('Status 6', 56);
-    const actual6Idx = findIdx('Actual 6', 54);
-    const planned6Idx = findIdx('Planned 6', 53);
-    const delay6Idx = findIdx('Time Delay 6', 55);
-    const planned7Idx = findIdx('Planned 7', 62);
+    // Current FMS layout: BH=Planned 6, BI=Actual 6, BJ=Time Delay 6, BK=Status 6.
+    // These fallbacks are zero-based and are only used if the header lookup cannot resolve a column.
+    const status6Idx = findIdx('Status 6', 62);
+    const actual6Idx = findIdx('Actual 6', 60);
     const soundTestImageIdx = findIdx('Sound Test Image', 57);
     const videoZone2Idx = findIdx('Video Of Zone 2', 58);
     const videoZone4Idx = findIdx('Video Of Zone 4', 59);
@@ -178,9 +177,11 @@ const SoundTest = () => {
         updates.push({ col: photoFullKilnIdx + 1, val: uploadedPhotoFullKiln });
       }
     }
-    
+
     // Calculate Delay 6
     let timeDelay = '';
+    const planned6Idx = findIdx('Planned 6', 53);
+    const delay6Idx = findIdx('Time Delay 6', 55);
     if (planned6Idx !== -1 && selectedItem?.rowData?.[planned6Idx]) {
       const pStr = selectedItem.rowData[planned6Idx].toString().trim();
       const pParts = pStr.split(' ')[0].split('/');
@@ -193,13 +194,14 @@ const SoundTest = () => {
       }
     }
     if (delay6Idx !== -1) updates.push({ col: delay6Idx + 1, val: timeDelay });
-    
+
     // Calculate Planned 7 (T + 2 days)
     const pNextDate = new Date();
     pNextDate.setDate(pNextDate.getDate() + 2);
     const formattedNextP = `${pad(pNextDate.getDate())}/${pad(pNextDate.getMonth() + 1)}/${pNextDate.getFullYear()} ${pad(pNextDate.getHours())}:${pad(pNextDate.getMinutes())}:${pad(pNextDate.getSeconds())}`;
+    const planned7Idx = findIdx('Planned 7', 62);
     if (planned7Idx !== -1 && status6 !== 'Rejected') updates.push({ col: planned7Idx + 1, val: formattedNextP });
-
+    
     if (updates.length === 0) {
       alert("Could not find the target columns in the sheet headers. Please ensure they exist.");
       setSubmitting(false);
