@@ -32,7 +32,8 @@ import {
   FileSignature,
   Boxes,
   CreditCard,
-  FileSpreadsheet
+  FileSpreadsheet,
+  FileCheck2
 } from 'lucide-react';
 
 import { useFMS } from '../contexts/FMSContext';
@@ -99,6 +100,8 @@ const AdminLayout = () => {
     { name: 'Store', path: '/store', icon: <Boxes size={20} /> },
     { name: 'Make Payment', path: '/payments', icon: <CreditCard size={20} /> },
     { name: 'Application IMS', path: '/application-ims', icon: <FileSpreadsheet size={20} /> },
+    { name: 'Contractor Bill Received', path: '/contractor-bill-received', icon: <FileCheck2 size={20} /> },
+    { name: 'Tally Entry', path: '/tally-entry', icon: <FileCheck2 size={20} /> },
     { name: 'Indent', path: '/assets-indent', icon: <FilePlus size={20} /> },
     { name: 'Site Received', path: '/assets-site-received', icon: <ClipboardCheck size={20} /> },
     { name: 'Checking', path: '/assets-checking', icon: <CheckCircle2 size={20} /> },
@@ -120,6 +123,8 @@ const AdminLayout = () => {
     '/board-suttering', '/casting-inspection', '/sound-test', '/heating-entry',
     '/take-qty-confirmation', '/make-invoice', '/collection',
     '/settle-account-supervisor', '/profit-loss-sheet', '/transfer-receiving-items',
+    '/contractor-bill-received',
+    '/tally-entry',
   ];
 
   // "Application Planning" groups the standalone planning pages under one parent menu.
