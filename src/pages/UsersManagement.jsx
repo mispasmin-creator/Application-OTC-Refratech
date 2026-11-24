@@ -35,7 +35,9 @@ export const PAGE_GROUPS = [
       'Collection',
       'Settle Account',
       'Profit & Loss',
-      'Transfer Items'
+      'Transfer Items',
+      'Contractor Bill Received',
+      'Tally Entry'
     ]
   },
   {

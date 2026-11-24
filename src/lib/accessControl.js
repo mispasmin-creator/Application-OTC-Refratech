@@ -27,6 +27,8 @@ export const PAGE_NAME_BY_PATH = {
   '/settle-account-supervisor': 'Settle Account',
   '/profit-loss-sheet': 'Profit & Loss',
   '/transfer-receiving-items': 'Transfer Items',
+  '/contractor-bill-received': 'Contractor Bill Received',
+  '/tally-entry': 'Tally Entry',
   '/pending-order': 'Pending Order',
   '/actual-work-done': 'Actual Work Done',
   '/received-at-site': 'Received At Site',
