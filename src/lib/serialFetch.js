@@ -2,6 +2,8 @@
 // - Direct real-time parallel GET requests with no stale cache delays
 // - POST / Write requests queued sequentially to prevent Google Sheets concurrency conflicts
 
+import { guardPaymentWrite } from './paymentWriteGuard';
+
 let writeQueue = Promise.resolve();
 
 /**
@@ -20,7 +22,7 @@ export const serialFetch = (url, options) => {
 
   // For POST (writes): Execute sequentially to guarantee Google Sheets write integrity
   const executeWrite = writeQueue.then(async () => {
-    return fetch(url, options);
+    return fetch(url, { ...options, body: guardPaymentWrite(options?.body) });
   });
 
   writeQueue = executeWrite.catch(() => {});

@@ -947,10 +947,9 @@ const PendingOrderPlanning = () => {
         const padLength = Math.max(3, nextNum.toString().length);
         generatedUniqueNumber = `RPAY-${nextNum.toString().padStart(padLength, '0')}`;
 
-        // If 'Unique Number' column was not found in headers, append it
+        // Never append a missing input column into the formula area (M onward).
         if (uniqueNumIdx === -1) {
-          uniqueNumIdx = targetHeaders.length;
-          targetHeaders.push('Unique Number');
+          throw new Error('Payments sheet is missing the Unique Number header. Please restore it within A:L.');
         }
 
         rowData = new Array(targetHeaders.length).fill('');

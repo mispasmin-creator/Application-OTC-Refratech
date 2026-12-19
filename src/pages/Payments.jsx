@@ -18,6 +18,7 @@ const PAYMENTS_HEADERS = [
   'Pay To',
   'Remarks',
   'Save File',
+  'Party Name',
   'Status'
 ];
 
@@ -57,14 +58,8 @@ const Payments = () => {
 
         const detectedHeaders = result.data[headerRowIndex];
         let validHeaders = detectedHeaders && Array.isArray(detectedHeaders) && detectedHeaders.some(h => h && h.toString().trim() !== '')
-          ? detectedHeaders.filter(h => h !== undefined && h !== null)
+          ? detectedHeaders.map(h => h ?? '')
           : PAYMENTS_HEADERS;
-
-        // Ensure 'Status' is included in headers list if not already present
-        const hasStatus = validHeaders.some(h => cleanH(h) === 'status');
-        if (!hasStatus) {
-          validHeaders = [...validHeaders, 'Status'];
-        }
 
         setHeaders(validHeaders);
 
@@ -158,9 +153,9 @@ const Payments = () => {
 
     setSubmitting(true);
     try {
-      let targetColIdx = headers.findIndex(h => cleanH(h) === 'status');
-      if (targetColIdx === -1) {
-        targetColIdx = 8;
+      const targetColIdx = headers.findIndex(h => cleanH(h) === 'status');
+      if (targetColIdx !== 11 || actualIdx !== 13) {
+        throw new Error('Payments sheet must have Status in L and Actual in N. Update stopped to protect Planned (M).');
       }
 
       // Also stamp the 'Actual' column so this record moves from Pending to History
